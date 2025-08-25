@@ -1,0 +1,200 @@
+/* Escape the Loop — responsive CSS */
+:root{
+  --bg:#0d0f13;
+  --panel:#141923;
+  --panel-2:#0f1420;
+  --text:#e7ebf3;
+  --muted:#a3adbf;
+  --accent:#38b6ff;
+  --good:#51d38d;
+  --warn:#ffc857;
+  --danger:#ff6b6b;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:linear-gradient(180deg, #0c111b, #0a0e16);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.75rem; padding:.75rem 1rem;
+  background:rgba(10,14,22,.7); backdrop-filter: blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex; align-items:center; gap:.6rem; font-weight:800}
+.brand .logo{font-size:1.3rem}
+.brand .title{letter-spacing:.2px}
+.top-controls{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap}
+.pill{padding:.35rem .6rem; border-radius:999px; background:var(--panel); font-weight:600}
+.pill.secondary{background:#1a2130}
+.btn{
+  border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:.55rem .9rem;
+  background:transparent; color:var(--text); cursor:pointer; font-weight:700;
+  transition:transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--accent); color:#001018; border-color:transparent; box-shadow:var(--shadow)}
+.btn.outline:hover{background:rgba(255,255,255,.06)}
+
+.ad-slot{
+  margin:.5rem auto; width:min(100%, 1024px);
+  min-height:72px; border:1px dashed rgba(255,255,255,.2); border-radius:14px;
+  display:flex; align-items:center; justify-content:center; color:var(--muted);
+  background:rgba(255,255,255,.03)
+}
+.ad-slot.small{min-height:250px}
+
+.game-wrap{
+  width:100%; max-width:1280px; margin:.75rem auto; padding:0 .75rem;
+  display:grid; grid-template-columns: 1fr; gap:1rem;
+}
+@media (min-width: 960px){
+  .game-wrap{grid-template-columns: 2fr 1fr;}
+}
+
+.room{
+  position:relative; width:100%; aspect-ratio: 16 / 9; overflow:hidden;
+  border-radius:18px; background:#d9d2c7; box-shadow:var(--shadow)
+}
+.wall{
+  position:absolute; inset:0; background:
+    radial-gradient(1200px 500px at 50% -200px, rgba(255,255,255,.5), transparent),
+    linear-gradient(180deg, #efe6d9, #d6c8b6);
+}
+.floor{
+  position:absolute; left:0; right:0; bottom:0; height:18%;
+  background:linear-gradient(180deg,#b5865a, #8e5e33);
+  box-shadow: inset 0 6px 0 rgba(0,0,0,.15);
+}
+/* Objects are absolutely positioned with %, scalable on all devices */
+.obj{position:absolute; border:none; background:transparent; padding:0; cursor:pointer; outline:none;}
+.obj.hidden{display:none;}
+.hotspot{filter: drop-shadow(0 2px 5px rgba(0,0,0,.25));}
+.obj:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:8px}
+
+/* Simple illustrative shapes */
+.clock{left:12%; top:14%; width:9%; aspect-ratio:1/1; border-radius:999px; background:#f5efe4; box-shadow: inset 0 0 0 6px #6b594a, 0 8px 16px rgba(0,0,0,.25)}
+.clock::before{content:""; position:absolute; inset:22% 48% 22% 48%; background:#6b594a}
+.clock::after{content:""; position:absolute; left:49%; top:49%; width:2%; height:2%; border-radius:50%; background:#6b594a}
+.desk{left:13%; bottom:18%; width:32%; height:26%; background:linear-gradient(180deg,#b17a4d,#8e5e33); border-radius:8px; box-shadow: 0 8px 16px rgba(0,0,0,.25)}
+.drawer{left:23%; bottom:26%; width:12%; height:8%; background:#a46d3f; border-radius:6px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.2)}
+.drawer::after{content:""; position:absolute; left:45%; top:42%; width:10%; height:16%; border-radius:3px; background:#6a3f26}
+.mat{left:20%; bottom:8%; width:18%; height:7%; background:repeating-linear-gradient(90deg, #2a2f3a, #2a2f3a 8px, #1c2230 8px, #1c2230 16px); border-radius:10px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.06), 0 4px 8px rgba(0,0,0,.25)}
+.door{right:6%; bottom:0; width:22%; height:82%; background:linear-gradient(180deg,#7b5233,#5a3923); box-shadow: inset 0 0 0 6px #3d2919, 0 10px 16px rgba(0,0,0,.3); border-radius:8px 8px 0 0}
+.keypad{right:11.5%; top:44%; width:7%; height:14%; background:#2c3444; border-radius:8px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.06)}
+.table{left:18%; bottom:22%; width:36%; height:20%; background:linear-gradient(180deg,#c0c9d6,#aab6c7); border-radius:8px}
+.vent{left:58%; bottom:38%; width:12%; height:8%; background:#444c5e; border-radius:6px}
+.screwdriver{left:20%; bottom:32%; width:6%; height:3%; background:linear-gradient(180deg,#d43,#b32); border-radius:10px}
+.safe{right:15%; bottom:38%; width:14%; height:16%; background:#2b2f37; border-radius:8px}
+.cabinet{left:10%; bottom:18%; width:22%; height:30%; background:#2f3b4c; border-radius:8px}
+.bookshelf{left:8%; bottom:18%; width:34%; height:50%; background:#4e3c2b; border-radius:8px}
+.painting{right:26%; top:16%; width:18%; height:18%; background:#2b2a33; border:6px solid #6b523b; border-radius:6px}
+.box{right:30%; bottom:22%; width:14%; height:12%; background:#31394b; border-radius:8px}
+
+/* HUD */
+.hud{display:grid; grid-template-columns:1fr; gap:1rem}
+.panel{background:linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:1rem; box-shadow:var(--shadow)}
+.panel h4{margin:.2rem 0 .75rem 0}
+.inventory{display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; padding:0; margin:0}
+.inventory li{padding:.35rem .55rem; background:#1a2130; border-radius:10px; border:1px solid rgba(255,255,255,.08)}
+.notes{min-height:64px; background:#0e1320; border-radius:12px; padding:.75rem; border:1px dashed rgba(255,255,255,.1); color:var(--muted); white-space:pre-wrap}
+
+.footer{width:100%; display:flex; justify-content:center; padding:1.2rem; color:var(--muted)}
+
+/* Overlay */
+.overlay{position:absolute; inset:0; background:rgba(10,12,18,.75); display:flex; align-items:center; justify-content:center}
+.overlay.hidden{display:none}
+.card{background:linear-gradient(180deg, #121723, #0f1421); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:1.2rem 1.2rem; width:min(92%, 420px); box-shadow:var(--shadow)}
+.card h2, .card h3{margin:.1rem 0 .5rem 0}
+.mb-4{margin-bottom:.75rem}.mb-6{margin-bottom:1rem}.mb-8{margin-bottom:1.25rem}
+.modal{border:none; padding:0; background:transparent}
+.modal::backdrop{background:rgba(0,0,0,.6)}
+.modal-card{width:min(92%,420px)}
+.code-input{width:100%; font-size:1.3rem; padding:.6rem .8rem; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0e1421; color:var(--text)}
+.modal-actions{margin-top:1rem; display:flex; gap:.5rem; justify-content:flex-end}
+.muted{color:var(--muted)}
+.best{color:var(--muted)}
+
+/* Accessibility */
+@media (prefers-reduced-motion: no-preference){
+  .btn:hover{transform:translateY(-1px) scale(1.01)}
+  .obj.hotspot:hover{transform:translateY(-1px) scale(1.02)}
+}
+
+/* Mobile Tweaks */
+@media (max-width: 480px){
+  .title{font-size:0.95rem}
+  .btn{padding:.5rem .7rem; border-radius:10px}
+  .pill{padding:.3rem .55rem}
+}
+
+
+/* ===== Guide & Labels ===== */
+.label{
+  position:absolute; padding:.25rem .45rem; font-size:.8rem; background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.12); border-radius:8px; color:#dfe7ff;
+  transform:translate(-50%,-50%); pointer-events:none; box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.guide-off .label{display:none}
+.tip{
+  position:absolute; top:2%; left:50%; transform:translateX(-50%);
+  background:linear-gradient(180deg,#0f1728,#0b1220); border:1px solid rgba(255,255,255,.12);
+  color:#dfe7ff; padding:.5rem .8rem; border-radius:12px; box-shadow:var(--shadow);
+  font-weight:600; letter-spacing:.2px
+}
+.tip.hidden{display:none}
+
+/* Pulse highlight for important interactables in Guide mode */
+.pulse::after{
+  content:""; position:absolute; inset:-6px; border-radius:12px;
+  border:2px solid rgba(56,182,255,.75); animation:pulse 1.5s ease-out infinite; pointer-events:none
+}
+@keyframes pulse{0%{opacity:1; transform:scale(.98)} 100%{opacity:0; transform:scale(1.15)}}
+.guide-off .pulse::after{display:none}
+
+/* ===== Improved visual details for L2/L3 ===== */
+/* Keypad dots */
+.keypad{position:absolute}
+.keypad::before{
+  content:""; position:absolute; left:14%; top:22%; width:72%; height:66%;
+  background: radial-gradient(circle at 16% 20%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 50% 20%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 84% 20%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 16% 50%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 50% 50%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 84% 50%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 16% 80%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 50% 80%, #fff 2px, transparent 3px) 0 0 / 33% 33%,
+              radial-gradient(circle at 84% 80%, #fff 2px, transparent 3px) 0 0 / 33% 33%;
+  opacity:.4;
+}
+/* Vent slats */
+.vent{position:absolute; background:linear-gradient(#5a6478,#404858)}
+.vent::before{content:""; position:absolute; inset:12% 10%; background:
+  repeating-linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35) 3px, rgba(255,255,255,.08) 3px, rgba(255,255,255,.08) 8px);
+  border-radius:4px}
+/* Cabinet doors & handle */
+.cabinet::before, .cabinet::after{content:""; position:absolute; top:10%; bottom:10%; width:42%; background:#39485d}
+.cabinet::before{left:6%} .cabinet::after{right:6%}
+.cabinet{box-shadow:inset 0 0 0 6px rgba(0,0,0,.25)}
+.cabinet::marker{content:""}
+/* Safe dial & frame */
+.safe{background:#242833; box-shadow: inset 0 0 0 6px #12151b}
+.safe::before{content:""; position:absolute; left:10%; top:20%; width:36%; height:60%; border-radius:8px; background:#151923}
+.safe::after{content:""; position:absolute; right:10%; top:20%; width:36%; height:60%; border-radius:8px; background:#151923}
+/* Bookshelf shelves & books */
+.bookshelf{background:#4b3828; box-shadow: inset 0 0 0 6px #2b2118}
+.bookshelf::before{content:""; position:absolute; inset:12% 8% 12% 8%;
+  background: repeating-linear-gradient(0deg, transparent, transparent 24%, rgba(0,0,0,.25) 24%, rgba(0,0,0,.25) 26%);}
+/* Painting frame & art */
+.painting{background:linear-gradient(135deg,#1e1c2a,#292742); box-shadow: inset 0 0 0 6px #6b523b, 0 8px 16px rgba(0,0,0,.3)}
+/* Lockbox latch */
+.box{background:#2b3344; box-shadow: inset 0 0 0 6px #151a24}
+.box::before{content:""; position:absolute; left:40%; top:-6%; width:20%; height:18%; background:#adb6c8; border-radius:4px}

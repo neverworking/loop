@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Escape the Loop — MVP</title>
+  <meta name="description" content="A browser escape room with a time-loop twist. No signup. Play instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====== Top Support/Ad Bar ====== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⏳</span>
+      <span class="title">Escape the Loop</span>
+    </div>
+
+    <div class="top-controls">
+      <button id="guideToggle" class="btn outline" aria-pressed="true" aria-label="Toggle guide visuals">Guide: ON</button>
+      <div id="levelIndicator" class="pill secondary">Level 1</div>
+      <div class="pill"><span id="timer">60</span>s</div>
+      <button id="hintBtn" class="btn outline" aria-label="Get a hint">Hint</button>
+      <a id="supportBtn" class="btn solid" href="#" target="_blank" rel="noopener">Support</a>
+    </div>
+  </header>
+
+  <!-- ====== Ad Placeholder (Top Banner) ====== -->
+  <div id="ad-top" class="ad-slot" role="complementary" aria-label="Ad space">
+    <!-- Insert your ad provider script here (e.g., AdSense). Example:
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR_CLIENT_ID" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="YOUR_CLIENT_ID" data-ad-slot="YOUR_SLOT_ID" data-ad-format="auto"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <span>Ad space — 728×90 / responsive</span>
+  </div>
+
+  <!-- ====== Game Container ====== -->
+  <main class="game-wrap">
+    <section id="game" class="room" aria-live="polite">
+      <!-- Background layout -->
+      <div class="wall"></div>
+      <div class="floor"></div>
+
+      <!-- Tip banner -->
+      <div id="tipBanner" class="tip hidden" role="status"></div>
+
+
+      <!-- Clickable Objects (relative %) -->
+      <!-- Level 1 objects -->
+      <button id="obj_clock" class="obj clock hotspot" aria-label="Wall clock"></button>
+      <button id="obj_desk" class="obj desk" aria-label="Desk and drawer"></button>
+      <button id="obj_drawer" class="obj drawer hotspot" aria-label="Desk drawer"></button>
+      <button id="obj_mat" class="obj mat hotspot" aria-label="Floor mat"></button>
+      <button id="obj_door" class="obj door" aria-label="Exit door"></button>
+      <button id="obj_keypad" class="obj keypad hotspot" aria-label="Keypad"></button>
+
+      <!-- Level 2 objects -->
+      <button id="obj_table" class="obj table hidden" aria-label="Lab table"></button>
+      <button id="obj_vent" class="obj vent hidden hotspot" aria-label="Vent cover"></button>
+      <button id="obj_screwdriver" class="obj screwdriver hidden hotspot" aria-label="Screwdriver"></button>
+      <button id="obj_safe" class="obj safe hidden hotspot" aria-label="Safe keypad"></button>
+      <button id="obj_cabinet" class="obj cabinet hidden hotspot" aria-label="Cabinet"></button>
+
+      <!-- Level 3 objects -->
+      <button id="obj_bookshelf" class="obj bookshelf hidden hotspot" aria-label="Bookshelf"></button>
+      <button id="obj_painting" class="obj painting hidden hotspot" aria-label="Painting"></button>
+      <button id="obj_box" class="obj box hidden hotspot" aria-label="Locked box"></button>
+
+
+      <!-- Labels for objects (shown in Guide mode) -->
+      <span id="label_clock" class="label">Clock</span>
+      <span id="label_desk" class="label">Desk</span>
+      <span id="label_drawer" class="label">Drawer</span>
+      <span id="label_mat" class="label">Mat</span>
+      <span id="label_door" class="label">Door</span>
+      <span id="label_keypad" class="label">Keypad</span>
+
+      <span id="label_table" class="label">Table</span>
+      <span id="label_vent" class="label">Vent</span>
+      <span id="label_screwdriver" class="label">Screwdriver</span>
+      <span id="label_safe" class="label">Safe</span>
+      <span id="label_cabinet" class="label">Cabinet</span>
+
+      <span id="label_bookshelf" class="label">Bookshelf</span>
+      <span id="label_painting" class="label">Painting</span>
+      <span id="label_box" class="label">Lockbox</span>
+
+
+      <!-- Overlay for loop reset and messages -->
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="card">
+          <h2 id="overlayTitle">Loop Reset</h2>
+          <p id="overlayMsg">Time ran out. The room resets… some things may persist.</p>
+          <button id="overlayBtn" class="btn solid">Continue</button>
+        </div>
+      </div>
+
+      <!-- Keypad modal -->
+      <dialog id="keypadModal" class="modal">
+        <form method="dialog" class="card modal-card" onsubmit="return false;">
+          <h3 class="mb-8">Enter Code</h3>
+          <input id="codeInput" class="code-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" aria-label="Enter code" />
+          <div class="modal-actions">
+            <button id="codeSubmit" class="btn solid" value="default">Submit</button>
+            <button id="codeCancel" class="btn outline" value="cancel">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Hint modal (with 'watch ad' placeholder) -->
+      <dialog id="hintModal" class="modal">
+        <form method="dialog" class="card modal-card">
+          <h3 class="mb-8">Need a hint?</h3>
+          <p class="muted mb-4">Watch an ad to reveal a hint. (Placeholder)</p>
+          <div class="ad-slot small mb-6"><span>Ad space — 300×250</span></div>
+          <div id="hintText" class="hint">Hint will appear here.</div>
+          <div class="modal-actions">
+            <button class="btn outline" value="cancel">Close</button>
+          </div>
+        </form>
+      </dialog>
+
+    </section>
+
+    <!-- Inventory / Notes -->
+    <aside class="hud">
+      <div class="panel">
+        <h4>Inventory</h4>
+        <ul id="inventory" class="inventory"></ul>
+      </div>
+      <div class="panel">
+        <h4>Notes</h4>
+        <div id="notes" class="notes"></div>
+      </div>
+      <div class="panel">
+        <h4>Best</h4>
+        <div class="best">Fastest escape: <span id="bestTime">—</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ====== Ad Placeholder (Bottom) ====== -->
+  <div id="ad-bottom" class="ad-slot" role="complementary" aria-label="Ad space bottom">
+    <span>Ad space — responsive</span>
+  </div>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Escape the Loop • No signup, instant play</small>
+  </footer>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
